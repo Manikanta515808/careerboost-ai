@@ -27,4 +27,35 @@ public class UserController {
     {
         return userRepository.findAll();
     }
-}
+
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable Long id)
+    {
+        return userRepository.findById(id).orElse(null);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteById(@PathVariable Long id)
+    {
+        userRepository.deleteById(id);
+
+        return "User deleted successfully...";
+    }
+
+    @PutMapping("/{id}")
+    public User updateUser(@PathVariable Long id,@RequestBody User updateUser)
+    {
+        User existingUser = userRepository.findById(id).orElse(null);
+
+        if(existingUser!=null) {
+
+            existingUser.setName(updateUser.getName());
+            existingUser.setEmail(updateUser.getEmail());
+            existingUser.setPassword(updateUser.getPassword());
+            return userRepository.save(existingUser);
+        }
+        return null;
+        }
+    }
+
+
